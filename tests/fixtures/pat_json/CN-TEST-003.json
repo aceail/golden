@@ -1,0 +1,119 @@
+{
+  "_is_fixture": true,
+  "_note": "Synthetic data for testing",
+  "patient_name": "EXAMPLE",
+  "hospital_name": "EXAMPLE",
+  "patient_birth_date": "EXAMPLE",
+  "uploaded_at": "2024-03-05T14:00:00",
+  "created_at": "2024-03-05T14:00:00",
+  "modified_at": "2024-03-05T14:00:00",
+  "result": {
+    "data_list": [
+      {
+        "patient_id": "CN-TEST-003",
+        "clinical_information": [
+          {
+            "data": {
+              "age": 83,
+              "sex": "남성",
+              "height": 162,
+              "weight": 62,
+              "ini_nih": 22,
+              "day1_nih": 18,
+              "dis_nih": 14,
+              "pre_mrs": 1,
+              "dis_mrs": 4,
+              "3mo_mrs": 3,
+              "hx_htn": 1,
+              "hx_dm": 1,
+              "hx_af": 1,
+              "hx_hld": 1,
+              "hx_smoking": 1,
+              "tx_throm": "IA",
+              "pre_tici": "0",
+              "post_tici": "2b",
+              "lnt": "2024-03-04T20:00:00",
+              "fat": "2024-03-04T21:00:00",
+              "arrival": "2024-03-04T21:30:00",
+              "ia_start": "2024-03-04T23:00:00",
+              "ia_end": "2024-03-05T00:30:00",
+              "discharge_date": "2024-03-18",
+              "antiplatelet": 0,
+              "anticoagulant": 1,
+              "statin": 1
+            }
+          }
+        ],
+        "study_list": [
+          {
+            "study_id": "STU-003-A",
+            "study_datetime": "2024-03-04T21:45:00",
+            "study_description": "Brain CT Angiography",
+            "modality": "CT",
+            "series_count": 3
+          },
+          {
+            "study_id": "STU-003-B",
+            "study_datetime": "2024-03-05T08:00:00",
+            "study_description": "Brain MRI Post-treatment",
+            "modality": "MR",
+            "series_count": 3
+          }
+        ],
+        "series_list": [
+          {
+            "series_id": "SER-003-A1",
+            "study_id": "STU-003-A",
+            "modality": "CT",
+            "series_description": "NCCT"
+          },
+          {
+            "series_id": "SER-003-A2",
+            "study_id": "STU-003-A",
+            "modality": "CT",
+            "series_description": "CTA"
+          },
+          {
+            "series_id": "SER-003-A3",
+            "study_id": "STU-003-A",
+            "modality": "CT",
+            "series_description": "CTP"
+          },
+          {
+            "series_id": "SER-003-B1",
+            "study_id": "STU-003-B",
+            "modality": "MR",
+            "series_description": "DWI b1000"
+          }
+        ],
+        "sequence": [
+          {
+            "sequence_id": "SEQ-003-1",
+            "series_id": "SER-003-A1",
+            "observation_time": "2024-03-04T22:00:00",
+            "ai_result": {
+              "model": "JLK-CTI",
+              "version": "1.0.0",
+              "aspects_score": 6,
+              "early_infarct_volume_ml": 25.0,
+              "confidence": 0.81
+            }
+          },
+          {
+            "sequence_id": "SEQ-003-2",
+            "series_id": "SER-003-B1",
+            "observation_time": "2024-03-05T08:30:00",
+            "ai_result": {
+              "model": "JLK-DWI",
+              "version": "2.1.0",
+              "dwi_lesion_volume_ml": 38.7,
+              "adc_lesion_volume_ml": 35.2,
+              "lesion_location": "MCA territory right large",
+              "confidence": 0.94
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

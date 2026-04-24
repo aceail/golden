@@ -1,0 +1,43 @@
+[
+  {"patient_id": "CN-TEST-001", "question": "CN-TEST-001 환자의 초기 NIHSS는?", "type": "detail_search"},
+  {"patient_id": "CN-TEST-001", "question": "CN-TEST-001 환자의 퇴원 mRS는 얼마인가?", "type": "detail_search"},
+  {"patient_id": "CN-TEST-001", "question": "CN-TEST-001 환자의 IA 시작 및 종료 시각과 TICI 변화를 알려줘.", "type": "detail_search"},
+  {"patient_id": "CN-TEST-002", "question": "CN-TEST-002 환자의 DWI 병변 부피는?", "type": "detail_search"},
+  {"patient_id": "CN-TEST-003", "question": "CN-TEST-003의 초기 NIHSS와 퇴원 NIHSS 차이를 알려줘.", "type": "detail_search"},
+
+  {"patient_id": "CN-TEST-001", "question": "CN-TEST-001 환자 찾아줘.", "type": "patient_search"},
+  {"patient_id": "CN-TEST-004", "question": "이 query에서 patient_id를 찾아줘: CN-TEST-004 확인 부탁해요.", "type": "patient_search"},
+  {"patient_id": "CN-TEST-005", "question": "CN-TEST-005번 환자 기록이 있나요?", "type": "patient_search"},
+
+  {"patient_id": "CN-TEST-001", "question": "CN-TEST-001과 임상 특성이 유사한 환자를 찾아줘.", "type": "similar_patient_search"},
+  {"patient_id": "CN-TEST-003", "question": "CN-TEST-003처럼 DWI 병변 부피가 크고 TICI 2b인 환자를 검색해줘.", "type": "similar_patient_search"},
+  {"patient_id": "CN-TEST-005", "question": "CN-TEST-005와 초기 NIHSS 및 3개월 mRS가 비슷한 환자들은?", "type": "similar_patient_search"},
+
+  {"patient_id": "CN-TEST-001", "question": "TICI 3이면 치료 반응이 완전 재개통이라고 볼 수 있어?", "type": "direct_chat"},
+  {"patient_id": "CN-TEST-002", "question": "PWI에서 penumbra volume이 크다는 것은 어떤 의미야?", "type": "direct_chat"},
+  {"patient_id": "CN-TEST-004", "question": "DWI 병변 부피 2.6 mL는 작은 병변으로 볼 수 있어?", "type": "direct_chat"},
+
+  {"patient_id": "CN-TEST-001", "question": "AF 환자의 항응고제 재개 시점은 문헌상 어떻게 판단해?", "type": "guideline"},
+  {"patient_id": "CN-TEST-003", "question": "혈전제거술 시간 기준은 어떤 가이드라인을 참고해야 해?", "type": "guideline"},
+  {"patient_id": "CN-TEST-005", "question": "TICI 2a 결과 시 추가 치료 여부에 대한 가이드라인은?", "type": "guideline"},
+
+  {"patient_id": "CN-TEST-001", "question": "CN-TEST-001의 LNT부터 puncture까지 걸린 시간을 계산해줘.", "type": "timeline_analysis"},
+  {"patient_id": "CN-TEST-003", "question": "CN-TEST-003의 arrival, IA start 시간이 논리적으로 맞는지 확인해줘.", "type": "timeline_analysis"},
+  {"patient_id": "CN-TEST-005", "question": "CN-TEST-005의 FAT에서 도착까지 시간 간격을 알려줘.", "type": "timeline_analysis"},
+
+  {"patient_id": "CN-TEST-001", "question": "CN-TEST-001의 JLK-DWI 결과를 설명해줘.", "type": "imaging_interpretation"},
+  {"patient_id": "CN-TEST-003", "question": "CN-TEST-003의 JLK-CTI ASPECTS 점수 6이 의미하는 바는?", "type": "imaging_interpretation"},
+  {"patient_id": "CN-TEST-004", "question": "CN-TEST-004의 CMB 소견이 임상적으로 어떤 의미가 있어?", "type": "imaging_interpretation"},
+
+  {"patient_id": "CN-TEST-001", "question": "CN-TEST-001 환자의 IA 치료 후 TICI 0→3 변화는 어떻게 평가해?", "type": "treatment_reasoning"},
+  {"patient_id": "CN-TEST-003", "question": "CN-TEST-003의 AF 병력이 있는데 퇴원 시 항응고제 처방이 타당해?", "type": "treatment_reasoning"},
+  {"patient_id": "CN-TEST-005", "question": "CN-TEST-005의 TICI 2a 결과와 IV tPA 미사용 이유를 설명해줘.", "type": "treatment_reasoning"},
+
+  {"patient_id": "CN-TEST-001", "question": "CN-TEST-001의 3개월 mRS 2 예후에 영향을 준 요인은?", "type": "outcome_prediction"},
+  {"patient_id": "CN-TEST-003", "question": "CN-TEST-003의 초기 NIHSS 22와 DWI volume을 보면 예후가 어떨 가능성이 있어?", "type": "outcome_prediction"},
+  {"patient_id": "CN-TEST-002", "question": "CN-TEST-002의 좋은 예후에 기여한 favorable factor를 정리해줘.", "type": "outcome_prediction"},
+
+  {"patient_id": "CN-TEST-001", "question": "CN-TEST-001의 시간 데이터에 모순이 있는지 확인해줘.", "type": "data_validation"},
+  {"patient_id": "CN-TEST-003", "question": "CN-TEST-003의 AI 결과와 임상 기록 사이에 충돌하는 부분이 있어?", "type": "data_validation"},
+  {"patient_id": "CN-TEST-005", "question": "CN-TEST-005의 결측 필드가 있는지 점검해줘.", "type": "data_validation"}
+]
