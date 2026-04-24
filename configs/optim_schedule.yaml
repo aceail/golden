@@ -1,0 +1,14 @@
+# DSPy optimization schedule (Sprint 3+)
+# Weekly batch: Saturday 02:00 KST
+
+schedule:
+  cron: "0 17 * * 5"   # UTC Friday 17:00 = KST Saturday 02:00
+  timezone: Asia/Seoul
+  max_samples: 500      # reduced to 250 when budget alert fires (see budget.yaml)
+
+bootstrap:
+  enabled: true
+  random_search_trials: 16
+
+miprov2:
+  enabled: false        # enabled only after Sprint 3.5 Gate-in decision
