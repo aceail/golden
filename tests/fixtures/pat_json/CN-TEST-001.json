@@ -1,0 +1,113 @@
+{
+  "_is_fixture": true,
+  "_note": "Synthetic data for testing",
+  "patient_name": "EXAMPLE",
+  "hospital_name": "EXAMPLE",
+  "patient_birth_date": "EXAMPLE",
+  "uploaded_at": "2024-01-15T09:00:00",
+  "created_at": "2024-01-15T09:00:00",
+  "modified_at": "2024-01-15T09:00:00",
+  "result": {
+    "data_list": [
+      {
+        "patient_id": "CN-TEST-001",
+        "clinical_information": [
+          {
+            "data": {
+              "age": 72,
+              "sex": "남성",
+              "height": 168,
+              "weight": 70,
+              "ini_nih": 12,
+              "day1_nih": 8,
+              "dis_nih": 5,
+              "pre_mrs": 0,
+              "dis_mrs": 2,
+              "3mo_mrs": 2,
+              "hx_htn": 1,
+              "hx_dm": 0,
+              "hx_af": 1,
+              "hx_hld": 1,
+              "hx_smoking": 0,
+              "tx_throm": "IA",
+              "pre_tici": "0",
+              "post_tici": "3",
+              "lnt": "2024-01-14T22:00:00",
+              "fat": "2024-01-14T22:30:00",
+              "arrival": "2024-01-14T23:00:00",
+              "ia_start": "2024-01-15T00:30:00",
+              "ia_end": "2024-01-15T01:45:00",
+              "discharge_date": "2024-01-22",
+              "antiplatelet": 1,
+              "anticoagulant": 1,
+              "statin": 1
+            }
+          }
+        ],
+        "study_list": [
+          {
+            "study_id": "STU-001-A",
+            "study_datetime": "2024-01-14T23:15:00",
+            "study_description": "Brain MRI DWI",
+            "modality": "MR",
+            "series_count": 3
+          },
+          {
+            "study_id": "STU-001-B",
+            "study_datetime": "2024-01-15T06:00:00",
+            "study_description": "Brain CT Follow-up",
+            "modality": "CT",
+            "series_count": 2
+          }
+        ],
+        "series_list": [
+          {
+            "series_id": "SER-001-A1",
+            "study_id": "STU-001-A",
+            "modality": "MR",
+            "series_description": "DWI b1000"
+          },
+          {
+            "series_id": "SER-001-A2",
+            "study_id": "STU-001-A",
+            "modality": "MR",
+            "series_description": "ADC"
+          },
+          {
+            "series_id": "SER-001-B1",
+            "study_id": "STU-001-B",
+            "modality": "CT",
+            "series_description": "NCCT"
+          }
+        ],
+        "sequence": [
+          {
+            "sequence_id": "SEQ-001-1",
+            "series_id": "SER-001-A1",
+            "observation_time": "2024-01-14T23:30:00",
+            "ai_result": {
+              "model": "JLK-DWI",
+              "version": "2.1.0",
+              "dwi_lesion_volume_ml": 4.2,
+              "adc_lesion_volume_ml": 3.8,
+              "lesion_location": "MCA territory left",
+              "confidence": 0.92
+            }
+          },
+          {
+            "sequence_id": "SEQ-001-2",
+            "series_id": "SER-001-B1",
+            "observation_time": "2024-01-15T06:15:00",
+            "ai_result": {
+              "model": "JLK-ICH",
+              "version": "1.5.0",
+              "ich_volume_ml": 0.0,
+              "ivh_volume_ml": 0.0,
+              "confidence": 0.97
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
