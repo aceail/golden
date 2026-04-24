@@ -1,116 +1,102 @@
 {
-  "_is_fixture": true,
-  "_note": "Synthetic data for testing",
-  "patient_name": "EXAMPLE",
-  "hospital_name": "EXAMPLE",
-  "patient_birth_date": "EXAMPLE",
-  "uploaded_at": "2024-05-12T09:30:00",
-  "created_at": "2024-05-12T09:30:00",
-  "modified_at": "2024-05-12T09:30:00",
+  "status": "OK",
+  "message": "",
   "result": {
+    "search_query_id": 1,
+    "Response": "",
     "data_list": [
       {
+        "patient_key": 1005,
         "patient_id": "CN-TEST-005",
+        "group_key": 2,
+        "group_name": "뇌졸중",
+        "hospital_code": "TEST",
         "clinical_information": [
           {
+            "clinical_key": 10050,
             "data": {
-              "age": 67,
-              "sex": "여성",
-              "height": 158,
-              "weight": 55,
-              "ini_nih": 16,
-              "day1_nih": 12,
-              "dis_nih": 9,
-              "pre_mrs": 2,
-              "dis_mrs": 3,
-              "3mo_mrs": 3,
-              "hx_htn": 1,
-              "hx_dm": 0,
+              "age": 58,
+              "male": 1,
+              "ht": 170,
+              "wt": 65,
+              "ini_nih": 0,
+              "nih_1d": 0,
+              "dis_nih": 0,
+              "pre_mrs": 0,
+              "dis_mrs": 0,
+              "mrs3mo": 0,
+              "tx_throm": null,
+              "pre_evt_state": null,
+              "post_evt_state": null,
+              "lnt": "2024-05-12 16:00:00",
+              "fat": "2024-05-12 16:20:00",
+              "arrival": "2024-05-12 17:00:00",
+              "ia_start": null,
+              "ia_end": null,
+              "dis_d": "2024-05-14",
+              "dis_st": "Discharge",
+              "no_end": 1,
+              "smok": 1,
+              "a_aca": 0,
               "hx_af": 0,
-              "hx_hld": 0,
-              "hx_smoking": 0,
-              "tx_throm": "IA",
-              "pre_tici": "1",
-              "post_tici": "2a",
-              "lnt": "2024-05-11T15:00:00",
-              "fat": "2024-05-11T16:30:00",
-              "arrival": "2024-05-11T17:00:00",
-              "ia_start": "2024-05-11T18:30:00",
-              "ia_end": "2024-05-11T19:45:00",
-              "discharge_date": "2024-05-24",
-              "antiplatelet": 1,
-              "anticoagulant": 0,
-              "statin": 1
+              "hx_ca": 0,
+              "hx_dm": 0,
+              "hx_hl": 1,
+              "hx_chd": 0,
+              "hx_htn": 0,
+              "hx_pad": 0,
+              "hx_str": 0,
+              "hx_tia": 0,
+              "atx_plt": 1,
+              "atx_coa": 0,
+              "htx_coa": 0,
+              "htx_plt": 0,
+              "htx_statin": 0,
+              "dtx_plt": 1,
+              "dtx_coa": 0,
+              "arrival_to_puncture_time": null,
+              "lnt_to_puncture_time": null,
+              "lnt_to_first_imaging_time": null
             }
           }
         ],
         "study_list": [
           {
-            "study_id": "STU-005-A",
-            "study_datetime": "2024-05-11T17:15:00",
-            "study_description": "Brain CT Emergency",
-            "modality": "CT",
-            "series_count": 2
-          },
-          {
-            "study_id": "STU-005-B",
-            "study_datetime": "2024-05-12T07:00:00",
-            "study_description": "Brain MRI Post-IA",
+            "study_key": 51,
+            "study_date": "2024-05-12",
+            "study_time": "17:30:00",
+            "study_desc": "Brain MRI DWI",
             "modality": "MR",
-            "series_count": 3
-          }
-        ],
-        "series_list": [
-          {
-            "series_id": "SER-005-A1",
-            "study_id": "STU-005-A",
-            "modality": "CT",
-            "series_description": "NCCT"
-          },
-          {
-            "series_id": "SER-005-A2",
-            "study_id": "STU-005-A",
-            "modality": "CT",
-            "series_description": "CTA"
-          },
-          {
-            "series_id": "SER-005-B1",
-            "study_id": "STU-005-B",
-            "modality": "MR",
-            "series_description": "DWI b1000"
-          },
-          {
-            "series_id": "SER-005-B2",
-            "study_id": "STU-005-B",
-            "modality": "MR",
-            "series_description": "FLAIR"
-          }
-        ],
-        "sequence": [
-          {
-            "sequence_id": "SEQ-005-1",
-            "series_id": "SER-005-A1",
-            "observation_time": "2024-05-11T17:30:00",
-            "ai_result": {
-              "model": "JLK-ICH",
-              "version": "1.5.0",
-              "ich_volume_ml": 0.0,
-              "ivh_volume_ml": 0.0,
-              "confidence": 0.96
-            }
-          },
-          {
-            "sequence_id": "SEQ-005-2",
-            "series_id": "SER-005-B1",
-            "observation_time": "2024-05-12T07:20:00",
-            "ai_result": {
-              "model": "JLK-DWI",
-              "version": "2.1.0",
-              "dwi_lesion_volume_ml": 18.3,
-              "adc_lesion_volume_ml": 16.7,
-              "lesion_location": "MCA territory left partial",
-              "confidence": 0.89
-            }
+            "study_datetime": "2024-05-12 17:30:00",
+            "series_list": [
+              {
+                "series_key": 510,
+                "series_desc": "sDWI B-1000",
+                "series_datetime": "2024-05-12 17:30:00",
+                "modality": "MR",
+                "sequence": [
+                  {
+                    "series_sequence_key": 5100,
+                    "sequence_id": "seq-51",
+                    "name": "B1000",
+                    "ai_result": {
+                      "JLK-DWI": [
+                        {
+                          "pk": 51000,
+                          "model_version": "2.2.0.6",
+                          "result_data": {
+                            "IS_NEGATIVE": true,
+                            "lesion": 0.0,
+                            "volume": 0.0
+                          }
+                        }
+                      ]
+                    },
+                    "ai_cache": {}
+                  }
+                ]
+              }
+            ]
           }
         ]
       }

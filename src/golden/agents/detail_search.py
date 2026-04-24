@@ -177,9 +177,10 @@ class DetailSearchAgent(BaseAgent):
                     answer_parts.append(f"{field} 결과가 이 환자에게 없습니다.")
                 else:
                     for entry in ai_data.get("results", []):
-                        metrics_str = ", ".join(f"{k}: {v}" for k, v in entry["metrics"].items())
+                        rd = entry.get("result_data") or {}
+                        metrics_str = ", ".join(f"{k}: {v}" for k, v in rd.items())
                         answer_parts.append(
-                            f"{field} (관측 시각: {entry['observation_time']}): {metrics_str}"
+                            f"{field} (촬영 시각: {entry.get('series_datetime') or 'N/A'}): {metrics_str}"
                         )
                 all_data[field] = ai_data
 
