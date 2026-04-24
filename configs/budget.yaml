@@ -1,0 +1,12 @@
+# Budget control configuration (B6)
+# Monthly API spend limits and alert thresholds.
+
+monthly_cap_krw: 5000000        # ₩5,000,000 (~$3,500 USD) — Finance pre-approved
+alert_threshold: 0.80           # 80% = ₩4,000,000 → Slack alert + sample cap reduction
+hard_stop_threshold: 1.00       # 100% → DSPy batch jobs suspended (prod prompt kept live)
+
+sample_cap:
+  normal: 500                   # max samples per DSPy weekly batch
+  alert: 250                    # reduced cap once 80% budget alert fires
+
+review_cadence: monthly         # Finance + Eng joint review

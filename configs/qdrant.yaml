@@ -1,0 +1,16 @@
+# Qdrant server configuration
+# Mounted read-only into the container at /qdrant/config/production.yaml
+
+service:
+  # API key is injected via QDRANT__SERVICE__API_KEY env var (see docker-compose.yml)
+  host: 0.0.0.0
+  http_port: 6333
+  grpc_port: 6334
+  enable_tls: false
+
+storage:
+  # Tenant/domain isolation — collections are namespaced per tenant by the app
+  # Collection naming convention: golden_{tenant_id}_{domain}
+  on_disk_payload: true
+
+log_level: INFO
