@@ -3,17 +3,15 @@
 from __future__ import annotations
 
 import json
-import os
-from unittest.mock import MagicMock, patch
 
 import httpx
 import pytest
 import respx
 
 from golden.integrations.opensearch import (
-    PatientNotFoundError,
     OpenSearchError,
     OpenSearchRetryableError,
+    PatientNotFoundError,
     clean_patient_response,
     fetch_patient_result,
 )
@@ -34,6 +32,7 @@ _SAMPLE_PATIENT = {
 # fetch_patient_result
 # ---------------------------------------------------------------------------
 
+
 class TestFetchPatientResult:
     def test_raises_without_token(self, monkeypatch):
         monkeypatch.delenv("OPENSEARCH_TOKEN", raising=False)
@@ -48,9 +47,7 @@ class TestFetchPatientResult:
     @respx.mock
     def test_successful_fetch(self, monkeypatch):
         monkeypatch.setenv("OPENSEARCH_TOKEN", "test-token")
-        respx.get(_PATIENT_URL).mock(
-            return_value=httpx.Response(200, json=_SAMPLE_PATIENT)
-        )
+        respx.get(_PATIENT_URL).mock(return_value=httpx.Response(200, json=_SAMPLE_PATIENT))
         result = fetch_patient_result(token="test-token", patient_id="CN-001")
         assert result["patient_id"] == "CN-001"
         assert result["nihss_score"] == 8
@@ -80,9 +77,7 @@ class TestFetchPatientResult:
     @respx.mock
     def test_saves_to_file(self, tmp_path, monkeypatch):
         monkeypatch.setenv("OPENSEARCH_TOKEN", "test-token")
-        respx.get(_PATIENT_URL).mock(
-            return_value=httpx.Response(200, json=_SAMPLE_PATIENT)
-        )
+        respx.get(_PATIENT_URL).mock(return_value=httpx.Response(200, json=_SAMPLE_PATIENT))
         save_path = str(tmp_path / "patient.json")
         fetch_patient_result(token="test-token", patient_id="CN-001", save_path=save_path)
         saved = json.loads((tmp_path / "patient.json").read_text())
@@ -92,10 +87,9 @@ class TestFetchPatientResult:
     def test_token_not_logged(self, monkeypatch, caplog):
         """Token must never appear in logs."""
         import logging
+
         monkeypatch.setenv("OPENSEARCH_TOKEN", "super-secret-tok")
-        respx.get(_PATIENT_URL).mock(
-            return_value=httpx.Response(200, json=_SAMPLE_PATIENT)
-        )
+        respx.get(_PATIENT_URL).mock(return_value=httpx.Response(200, json=_SAMPLE_PATIENT))
         with caplog.at_level(logging.DEBUG):
             fetch_patient_result(token="super-secret-tok", patient_id="CN-001")
         for record in caplog.records:
@@ -105,6 +99,7 @@ class TestFetchPatientResult:
 # ---------------------------------------------------------------------------
 # clean_patient_response
 # ---------------------------------------------------------------------------
+
 
 class TestCleanPatientResponse:
     def test_removes_pii_fields(self):

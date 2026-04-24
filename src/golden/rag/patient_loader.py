@@ -24,17 +24,18 @@ class Question:
     intent_type: IntentType
 
     @classmethod
-    def from_dict(cls, row: dict, index: int) -> "Question":
+    def from_dict(cls, row: dict, index: int) -> Question:
         for key in ("patient_id", "question", "type"):
             if key not in row:
-                raise ValueError(f"Question row {index}: missing required field '{key}'. Got keys: {list(row.keys())}")
+                keys = list(row.keys())
+                raise ValueError(f"Question row {index}: missing required field '{key}'. Got keys: {keys}")
         try:
             intent = IntentType(row["type"])
-        except ValueError:
+        except ValueError as err:
             valid = [e.value for e in IntentType]
             raise ValueError(
                 f"Question row {index}: unknown type '{row['type']}'. Valid types: {valid}"
-            )
+            ) from err
         return cls(patient_id=row["patient_id"], question=row["question"], intent_type=intent)
 
 

@@ -1,17 +1,16 @@
 """Tests for Korean PII pipeline (Task #7)."""
 
-import pytest
 from golden.guardrails.pii_pipeline import (
-    drop_excluded_fields,
-    scrub_text,
-    scrub_dict,
     contains_pii,
+    drop_excluded_fields,
+    scrub_dict,
+    scrub_text,
 )
-
 
 # ---------------------------------------------------------------------------
 # drop_excluded_fields
 # ---------------------------------------------------------------------------
+
 
 class TestDropExcludedFields:
     def test_removes_patient_name(self):
@@ -48,6 +47,7 @@ class TestDropExcludedFields:
 # scrub_text — Korean regex patterns
 # ---------------------------------------------------------------------------
 
+
 class TestScrubText:
     def test_redacts_korean_ssn(self):
         text = "주민번호: 800101-1234567"
@@ -80,6 +80,7 @@ class TestScrubText:
 # contains_pii
 # ---------------------------------------------------------------------------
 
+
 class TestContainsPii:
     def test_detects_ssn(self):
         assert contains_pii("주민번호 800101-1234567") is True
@@ -97,6 +98,7 @@ class TestContainsPii:
 # ---------------------------------------------------------------------------
 # scrub_dict — recursive
 # ---------------------------------------------------------------------------
+
 
 class TestScrubDict:
     def test_drops_excluded_and_scrubs_values(self):

@@ -31,6 +31,7 @@ _TIMEOUT = 10.0  # seconds
 # Exceptions
 # ---------------------------------------------------------------------------
 
+
 class OpenSearchError(Exception):
     """Base error for OpenSearch fetch failures."""
 
@@ -47,6 +48,7 @@ class OpenSearchRetryableError(OpenSearchError):
 # Retry predicate: retry only on transient errors, not on 404/auth
 # ---------------------------------------------------------------------------
 
+
 def _is_retryable(exc: BaseException) -> bool:
     if isinstance(exc, OpenSearchRetryableError):
         return True
@@ -58,6 +60,7 @@ def _is_retryable(exc: BaseException) -> bool:
 # ---------------------------------------------------------------------------
 # Core HTTP helper
 # ---------------------------------------------------------------------------
+
 
 def _do_fetch(
     token: str,
@@ -81,9 +84,7 @@ def _do_fetch(
         raise OpenSearchError("Invalid OPENSEARCH_TOKEN — check secret configuration")
 
     if response.status_code >= 500:
-        raise OpenSearchRetryableError(
-            f"OpenSearch server error {response.status_code} for {patient_id}"
-        )
+        raise OpenSearchRetryableError(f"OpenSearch server error {response.status_code} for {patient_id}")
 
     if response.status_code != 200:
         raise OpenSearchError(
@@ -99,6 +100,7 @@ def _do_fetch(
 # ---------------------------------------------------------------------------
 # Public API
 # ---------------------------------------------------------------------------
+
 
 @retry(
     retry=retry_if_exception(_is_retryable),
@@ -156,13 +158,12 @@ def clean_patient_response(raw: dict[str, Any]) -> dict[str, Any]:
     Presidio text scrubbing — downstream agents may need unredacted clinical text.
     Use scrub_dict() from golden.guardrails if full text anonymisation is needed.
     """
-    from golden.guardrails.pii_pipeline import drop_excluded_fields
 
     return _recursive_drop(raw)
 
 
 def _recursive_drop(data: dict[str, Any]) -> dict[str, Any]:
-    from golden.guardrails.pii_pipeline import drop_excluded_fields, _EXCLUDED_FIELDS
+    from golden.guardrails.pii_pipeline import _EXCLUDED_FIELDS
 
     result: dict[str, Any] = {}
     for key, value in data.items():
@@ -171,10 +172,7 @@ def _recursive_drop(data: dict[str, Any]) -> dict[str, Any]:
         if isinstance(value, dict):
             result[key] = _recursive_drop(value)
         elif isinstance(value, list):
-            result[key] = [
-                _recursive_drop(item) if isinstance(item, dict) else item
-                for item in value
-            ]
+            result[key] = [_recursive_drop(item) if isinstance(item, dict) else item for item in value]
         else:
             result[key] = value
     return result

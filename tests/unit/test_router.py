@@ -17,18 +17,21 @@ def run(coro):
     return asyncio.run(coro)
 
 
-@pytest.mark.parametrize("query,patient_id,expected_intent", [
-    ("CN-TEST-001 환자의 NIHSS는?", "CN-TEST-001", IntentType.DETAIL_SEARCH),
-    ("CN-TEST-001과 비슷한 환자를 찾아줘", "CN-TEST-001", IntentType.SIMILAR_PATIENT_SEARCH),
-    ("혈전제거술 가이드라인은?", None, IntentType.GUIDELINE),
-    ("조건에 맞는 환자 찾아줘", None, IntentType.PATIENT_SEARCH),
-    ("LNT부터 puncture까지 걸린 시간을 계산해줘", "CN-TEST-001", IntentType.TIMELINE_ANALYSIS),
-    ("DWI volume이 무슨 의미야?", None, IntentType.IMAGING_INTERPRETATION),
-    ("TICI 2b 치료 반응은 어때?", None, IntentType.TREATMENT_REASONING),
-    ("mRS 3 예후 요인이 뭐야?", None, IntentType.OUTCOME_PREDICTION),
-    ("시간 데이터에 모순이 있는지 확인해줘", "CN-TEST-001", IntentType.DATA_VALIDATION),
-    ("TICI 해석 방법을 설명해줘", None, IntentType.DIRECT_CHAT),
-])
+@pytest.mark.parametrize(
+    "query,patient_id,expected_intent",
+    [
+        ("CN-TEST-001 환자의 NIHSS는?", "CN-TEST-001", IntentType.DETAIL_SEARCH),
+        ("CN-TEST-001과 비슷한 환자를 찾아줘", "CN-TEST-001", IntentType.SIMILAR_PATIENT_SEARCH),
+        ("혈전제거술 가이드라인은?", None, IntentType.GUIDELINE),
+        ("조건에 맞는 환자 찾아줘", None, IntentType.PATIENT_SEARCH),
+        ("LNT부터 puncture까지 걸린 시간을 계산해줘", "CN-TEST-001", IntentType.TIMELINE_ANALYSIS),
+        ("DWI volume이 무슨 의미야?", None, IntentType.IMAGING_INTERPRETATION),
+        ("TICI 2b 치료 반응은 어때?", None, IntentType.TREATMENT_REASONING),
+        ("mRS 3 예후 요인이 뭐야?", None, IntentType.OUTCOME_PREDICTION),
+        ("시간 데이터에 모순이 있는지 확인해줘", "CN-TEST-001", IntentType.DATA_VALIDATION),
+        ("TICI 해석 방법을 설명해줘", None, IntentType.DIRECT_CHAT),
+    ],
+)
 def test_routing_parametrized(router, query, patient_id, expected_intent):
     result = run(router.run(query=query, patient_id=patient_id))
     assert result.status == "success"

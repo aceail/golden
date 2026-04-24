@@ -47,7 +47,7 @@ class PatientSearchAgent(BaseAgent):
                 evidence.append(
                     Evidence(
                         source_file=record.source_file,
-                        json_path=f"result.data_list[0].patient_id",
+                        json_path="result.data_list[0].patient_id",
                         value=pid,
                     )
                 )
@@ -84,7 +84,10 @@ class PatientSearchAgent(BaseAgent):
                 agent=self.name,
                 type=self.intent_type,
                 status="success",
-                answer=f"환자 {pid}가 로컬 인덱스에서 확인되었습니다. 세부 정보는 DetailSearchAgent로 전달하세요.",
+                answer=(
+                    f"환자 {pid}가 로컬 인덱스에서 확인되었습니다. "
+                    "세부 정보는 DetailSearchAgent로 전달하세요."
+                ),
                 data={
                     "resolved_patient_ids": resolved,
                     "not_found_ids": not_found,

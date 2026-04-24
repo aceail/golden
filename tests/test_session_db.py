@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pytest
+
 from golden.cache.session_db import SessionDB
 
 
@@ -63,11 +64,13 @@ class TestFeedback:
 class TestRetention:
     def test_purge_old_turns(self, db, tmp_path):
         import sqlite3
+
         db_path = tmp_path / "test_sessions.db"
         conn = sqlite3.connect(db_path)
         # Insert old row directly (40 days ago)
         conn.execute(
-            "INSERT INTO session_log (session_id, query_text, created_at) VALUES (?,?,datetime('now','-40 days'))",
+            "INSERT INTO session_log (session_id, query_text, created_at) "
+            "VALUES (?,?,datetime('now','-40 days'))",
             ("old-sess", "old query"),
         )
         conn.commit()
@@ -78,6 +81,7 @@ class TestRetention:
 
     def test_purge_old_feedback(self, db, tmp_path):
         import sqlite3
+
         db_path = tmp_path / "test_sessions.db"
         conn = sqlite3.connect(db_path)
         conn.execute(

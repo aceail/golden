@@ -61,7 +61,9 @@ async def run_query(
                     agent="pipeline",
                     type=intent,
                     status="no_data",
-                    answer=f"이 인텐트({intent.value})에 대한 Sprint 1 specialist는 아직 구현되지 않았습니다.",
+                    answer=(
+                        f"이 인텐트({intent.value})에 대한 Sprint 1 specialist는 아직 구현되지 않았습니다."
+                    ),
                     warnings=[f"Sprint 1 does not implement specialist for {intent.value}"],
                 )
             )

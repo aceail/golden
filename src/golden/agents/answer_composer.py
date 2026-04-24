@@ -106,9 +106,12 @@ class AnswerComposerAgent(BaseAgent):
         else:
             main_answer = "\n\n".join(answer_parts) if answer_parts else "결과를 확인할 수 없습니다."
 
-        followup_suggestions = _FOLLOWUP_MAP.get(routed_intent, [
-            "추가 질문이 있으시면 말씀해주세요.",
-        ])
+        followup_suggestions = _FOLLOWUP_MAP.get(
+            routed_intent,
+            [
+                "추가 질문이 있으시면 말씀해주세요.",
+            ],
+        )
 
         patient_ev_section = _build_evidence_section(patient_evidence, "근거 (환자 데이터)")
         guideline_ev_section = _build_evidence_section(guideline_evidence, "근거 (문헌)")
@@ -128,12 +131,15 @@ class AnswerComposerAgent(BaseAgent):
             f"{patient_ev_section}"
             f"{guideline_ev_section}"
             f"\n\n## 사용 Agent\n{', '.join(agents_used) if agents_used else 'N/A'}"
-            f"\n\n## 제한\n" + "\n".join(f"- {l}" for l in limitations) +
-            f"\n\n## 관련 질문\n{followup_text}"
+            f"\n\n## 제한\n"
+            + "\n".join(f"- {line}" for line in limitations)
+            + f"\n\n## 관련 질문\n{followup_text}"
         )
 
-        final_status = "no_data" if all_no_data else (
-            "partial" if any(r.status == "partial" for r in specialist_outputs) else "success"
+        final_status = (
+            "no_data"
+            if all_no_data
+            else ("partial" if any(r.status == "partial" for r in specialist_outputs) else "success")
         )
 
         return AgentResult(

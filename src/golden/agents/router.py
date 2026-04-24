@@ -25,22 +25,70 @@ _ROUTING_RULES: list[tuple[list[str], IntentType, float]] = [
         0.9,
     ),
     (
-        ["시간", "간격", "얼마나", "걸린", "lnt", "fat", "arrival", "puncture", "timeline", "순서", "order"],
+        [
+            "시간",
+            "간격",
+            "얼마나",
+            "걸린",
+            "lnt",
+            "fat",
+            "arrival",
+            "puncture",
+            "timeline",
+            "순서",
+            "order",
+        ],
         IntentType.TIMELINE_ANALYSIS,
         0.9,
     ),
     (
-        ["영상", "dwi", "ct", "cta", "ctp", "ich", "cmb", "pwi", "volume", "lesion", "병변", "부피", "관류", "mra", "aspects"],
+        [
+            "영상",
+            "dwi",
+            "ct",
+            "cta",
+            "ctp",
+            "ich",
+            "cmb",
+            "pwi",
+            "volume",
+            "lesion",
+            "병변",
+            "부피",
+            "관류",
+            "mra",
+            "aspects",
+        ],
         IntentType.IMAGING_INTERPRETATION,
         0.9,
     ),
     (
-        ["치료", "tici", "항혈소판", "항응고제", "statin", "antiplatelet", "anticoagulant", "혈전용해", "ia 치료", "약제"],
+        [
+            "치료",
+            "tici",
+            "항혈소판",
+            "항응고제",
+            "statin",
+            "antiplatelet",
+            "anticoagulant",
+            "혈전용해",
+            "ia 치료",
+            "약제",
+        ],
         IntentType.TREATMENT_REASONING,
         0.9,
     ),
     (
-        ["예후", "outcome", "3개월", "mrs 예측", "결과 예측", "outcome_prediction", "favorable", "unfavorable"],
+        [
+            "예후",
+            "outcome",
+            "3개월",
+            "mrs 예측",
+            "결과 예측",
+            "outcome_prediction",
+            "favorable",
+            "unfavorable",
+        ],
         IntentType.OUTCOME_PREDICTION,
         0.9,
     ),
@@ -83,7 +131,7 @@ def _classify(query: str, patient_id: str | None) -> tuple[IntentType, float, st
             return IntentType.DETAIL_SEARCH, 0.6, "patient_id 존재 → detail_search 기본 평가"
         return IntentType.DIRECT_CHAT, 0.3, "키워드 미매칭 → direct_chat 기본값"
 
-    _STRONG_INTENTS = {
+    strong_intents = {
         IntentType.SIMILAR_PATIENT_SEARCH,
         IntentType.GUIDELINE,
         IntentType.PATIENT_SEARCH,
@@ -93,14 +141,14 @@ def _classify(query: str, patient_id: str | None) -> tuple[IntentType, float, st
         IntentType.OUTCOME_PREDICTION,
         IntentType.DATA_VALIDATION,
     }
-    if patient_id and not any(m[0] in _STRONG_INTENTS for m in matched):
+    if patient_id and not any(m[0] in strong_intents for m in matched):
         if IntentType.DETAIL_SEARCH not in [m[0] for m in matched]:
             matched.insert(0, (IntentType.DETAIL_SEARCH, 0.9))
 
-    _DIRECT_CHAT_TRIGGERS = {"설명해", "어떻게 해석", "무슨 의미", "해석해", "설명", "의미"}
+    direct_chat_triggers = {"설명해", "어떻게 해석", "무슨 의미", "해석해", "설명", "의미"}
     if (
         not patient_id
-        and any(kw in q for kw in _DIRECT_CHAT_TRIGGERS)
+        and any(kw in q for kw in direct_chat_triggers)
         and len(matched) > 1
         and IntentType.DIRECT_CHAT in [m[0] for m in matched]
         and not any(m[0] == IntentType.IMAGING_INTERPRETATION for m in matched)
@@ -111,7 +159,8 @@ def _classify(query: str, patient_id: str | None) -> tuple[IntentType, float, st
 
     if len(matched) > 1:
         primary_conf = min(primary_conf, 0.6)
-        reason = f"복수 키워드 매칭 ({', '.join(m[0].value for m in matched)}) → primary: {primary_intent.value}"
+        matched_values = ", ".join(m[0].value for m in matched)
+        reason = f"복수 키워드 매칭 ({matched_values}) → primary: {primary_intent.value}"
     else:
         reason = f"키워드 매칭 → {primary_intent.value}"
 

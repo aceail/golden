@@ -10,9 +10,7 @@ class P2PMessage(BaseModel):
     conversation_id: str
     from_agent: str
     to_agent: str
-    message_type: Literal[
-        "handoff_request", "handoff_response", "validation_request", "validation_response"
-    ]
+    message_type: Literal["handoff_request", "handoff_response", "validation_request", "validation_response"]
     task: str
     payload: dict[str, Any] = Field(default_factory=dict)
     required_output: list[str] = Field(default_factory=list)

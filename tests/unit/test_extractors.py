@@ -95,7 +95,14 @@ class TestExtractOutcomes:
 
     def test_all_outcome_keys_present(self, raw_001):
         vals, _ = extract_outcomes(raw_001)
-        for key in ("initial_nihss", "one_day_nihss", "discharge_nihss", "pre_mrs", "discharge_mrs", "three_month_mrs"):
+        for key in (
+            "initial_nihss",
+            "one_day_nihss",
+            "discharge_nihss",
+            "pre_mrs",
+            "discharge_mrs",
+            "three_month_mrs",
+        ):
             assert key in vals
 
 

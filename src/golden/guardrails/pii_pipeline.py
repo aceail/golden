@@ -8,20 +8,17 @@ Combines:
 
 from __future__ import annotations
 
-import re
 import logging
 from pathlib import Path
 from typing import Any
 
 import yaml
-from presidio_analyzer import AnalyzerEngine, PatternRecognizer, Pattern
+from presidio_analyzer import AnalyzerEngine, Pattern, PatternRecognizer
 from presidio_anonymizer import AnonymizerEngine
 
 logger = logging.getLogger(__name__)
 
-_EXCLUDED_FIELDS_PATH = (
-    Path(__file__).parents[3] / "configs" / "excluded_fields.yaml"
-)
+_EXCLUDED_FIELDS_PATH = Path(__file__).parents[3] / "configs" / "excluded_fields.yaml"
 
 # ---------------------------------------------------------------------------
 # Korean-specific regex recognizers
@@ -83,6 +80,7 @@ _EXCLUDED_FIELDS: set[str] = _load_excluded_fields()
 # Engine singletons (heavy init — instantiate once)
 # ---------------------------------------------------------------------------
 
+
 def _build_analyzer() -> AnalyzerEngine:
     engine = AnalyzerEngine()
     engine.registry.add_recognizer(_KR_SSN_RECOGNIZER)
@@ -107,6 +105,7 @@ def _get_engines() -> tuple[AnalyzerEngine, AnonymizerEngine]:
 # ---------------------------------------------------------------------------
 # Public API
 # ---------------------------------------------------------------------------
+
 
 def scrub_text(text: str, language: str = "en") -> str:
     """Detect and redact PII entities from a text string.

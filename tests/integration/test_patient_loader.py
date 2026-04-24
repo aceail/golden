@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from golden.agents.schema import IntentType
-from golden.rag.patient_loader import Question, load_patient, load_question_set
+from golden.rag.patient_loader import load_patient, load_question_set
 
 FIXTURES_DIR = Path(__file__).parent.parent / "fixtures"
 PAT_JSON_DIR = FIXTURES_DIR / "pat_json"
@@ -96,6 +96,7 @@ class TestLoadQuestionSet:
     def test_each_intent_type_has_at_least_3(self):
         questions = load_question_set(QUESTION_SET_PATH)
         from collections import Counter
+
         counts = Counter(q.intent_type for q in questions)
         for intent in IntentType:
             assert counts[intent] >= 3, f"{intent} has only {counts[intent]} questions (need ≥3)"

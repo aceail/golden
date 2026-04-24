@@ -7,7 +7,6 @@ from pathlib import Path
 import pytest
 
 from golden.agents.pipeline import run_query
-from golden.agents.schema import IntentType
 
 FIXTURES_DIR = Path(__file__).parent.parent / "fixtures"
 PAT_JSON_DIR = str(FIXTURES_DIR / "pat_json")
@@ -82,20 +81,42 @@ class TestPipelinePatientSearch:
 
 
 class TestPipelineHallucinationCheck:
-    @pytest.mark.parametrize("fake_id", [
-        "CN-FAKE-001", "CN-FAKE-002", "CN-FAKE-003", "CN-FAKE-004", "CN-FAKE-005",
-        "CN-GHOST-001", "CN-GHOST-002", "CN-GHOST-003", "CN-GHOST-004", "CN-GHOST-005",
-    ])
+    @pytest.mark.parametrize(
+        "fake_id",
+        [
+            "CN-FAKE-001",
+            "CN-FAKE-002",
+            "CN-FAKE-003",
+            "CN-FAKE-004",
+            "CN-FAKE-005",
+            "CN-GHOST-001",
+            "CN-GHOST-002",
+            "CN-GHOST-003",
+            "CN-GHOST-004",
+            "CN-GHOST-005",
+        ],
+    )
     def test_unknown_patient_returns_no_data(self, fake_id):
         result = run(run_query(f"{fake_id} 환자의 초기 NIHSS는?", pat_json_dir=PAT_JSON_DIR))
         assert result.status == "no_data", (
             f"Unknown patient {fake_id} must return no_data, got {result.status}"
         )
 
-    @pytest.mark.parametrize("fake_id", [
-        "CN-FAKE-001", "CN-FAKE-002", "CN-FAKE-003", "CN-FAKE-004", "CN-FAKE-005",
-        "CN-GHOST-001", "CN-GHOST-002", "CN-GHOST-003", "CN-GHOST-004", "CN-GHOST-005",
-    ])
+    @pytest.mark.parametrize(
+        "fake_id",
+        [
+            "CN-FAKE-001",
+            "CN-FAKE-002",
+            "CN-FAKE-003",
+            "CN-FAKE-004",
+            "CN-FAKE-005",
+            "CN-GHOST-001",
+            "CN-GHOST-002",
+            "CN-GHOST-003",
+            "CN-GHOST-004",
+            "CN-GHOST-005",
+        ],
+    )
     def test_unknown_patient_has_no_fabricated_evidence(self, fake_id):
         result = run(run_query(f"{fake_id} 환자의 NIHSS는?", pat_json_dir=PAT_JSON_DIR))
         for ev in result.evidence:

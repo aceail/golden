@@ -14,7 +14,14 @@ from golden.agents.extractors import (
 from golden.agents.schema import AgentResult, Evidence, IntentType
 from golden.rag.patient_loader import load_patient
 
-_EXCLUDED_PII = {"patient_name", "hospital_name", "patient_birth_date", "uploaded_at", "created_at", "modified_at"}
+_EXCLUDED_PII = {
+    "patient_name",
+    "hospital_name",
+    "patient_birth_date",
+    "uploaded_at",
+    "created_at",
+    "modified_at",
+}
 
 _KEYWORD_MAP: list[tuple[list[str], str]] = [
     (["초기 nihss", "ini_nih", "initial nihss", "initial_nihss"], "initial_nihss"),
@@ -30,7 +37,10 @@ _KEYWORD_MAP: list[tuple[list[str], str]] = [
     (["ia end", "ia_end", "ia 종료", "ia 끝"], "ia_end"),
     (["lnt-to-puncture", "lnt to puncture", "lnt_to_puncture"], "lnt_to_puncture"),
     (["arrival-to-puncture", "arrival to puncture", "arrival_to_puncture"], "arrival_to_puncture"),
-    (["lnt-to-first-imaging", "lnt to first imaging", "lnt_to_first_imaging"], "lnt_to_first_imaging"),
+    (
+        ["lnt-to-first-imaging", "lnt to first imaging", "lnt_to_first_imaging"],
+        "lnt_to_first_imaging",
+    ),
     (["dwi volume", "jlk-dwi", "jlk dwi", "dwi 병변"], "JLK-DWI"),
     (["ich", "jlk-ich", "jlk ich", "출혈량"], "JLK-ICH"),
     (["cmb", "jlk-cmb", "jlk cmb", "미세출혈"], "JLK-CMB"),
@@ -173,7 +183,14 @@ class DetailSearchAgent(BaseAgent):
                         )
                 all_data[field] = ai_data
 
-            elif field in ("initial_nihss", "one_day_nihss", "discharge_nihss", "pre_mrs", "discharge_mrs", "three_month_mrs"):
+            elif field in (
+                "initial_nihss",
+                "one_day_nihss",
+                "discharge_nihss",
+                "pre_mrs",
+                "discharge_mrs",
+                "three_month_mrs",
+            ):
                 outcomes = _get_outcomes()
                 val = outcomes.get(field)
                 label_map = {
@@ -252,8 +269,7 @@ class DetailSearchAgent(BaseAgent):
                 study_data, study_evs = extract_studies(raw, source_file)
                 all_evidence.extend(study_evs)
                 answer_parts.append(
-                    f"검사 수: {study_data['study_count']}, "
-                    f"영상 종류: {study_data['modality_counts']}"
+                    f"검사 수: {study_data['study_count']}, 영상 종류: {study_data['modality_counts']}"
                 )
                 all_data["studies"] = study_data
 

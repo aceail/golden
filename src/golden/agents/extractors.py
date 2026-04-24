@@ -142,7 +142,9 @@ def extract_intervals(raw: dict, source_file: str = "") -> tuple[dict, list[Evid
     result: dict = {}
     evidences: list[Evidence] = []
 
-    def _interval(label: str, t_start: datetime | None, t_end: datetime | None, path_start: str, path_end: str) -> None:
+    def _interval(
+        label: str, t_start: datetime | None, t_end: datetime | None, path_start: str, path_end: str
+    ) -> None:
         if t_start and t_end:
             secs = (t_end - t_start).total_seconds()
             result[f"{label}_seconds"] = secs
@@ -168,7 +170,13 @@ def extract_intervals(raw: dict, source_file: str = "") -> tuple[dict, list[Evid
             result["lnt_to_first_imaging_seconds"] = secs
             result["lnt_to_first_imaging_minutes"] = round(secs / 60, 1)
             result["lnt_to_first_imaging_display"] = _duration_display(secs)
-            evidences.append(_ev(f"{_BASE}.study_list[0].study_datetime", study_list[0].get("study_datetime"), source_file))
+            evidences.append(
+                _ev(
+                    f"{_BASE}.study_list[0].study_datetime",
+                    study_list[0].get("study_datetime"),
+                    source_file,
+                )
+            )
         else:
             result["lnt_to_first_imaging_seconds"] = None
             result["lnt_to_first_imaging_minutes"] = None
@@ -194,7 +202,9 @@ def extract_studies(raw: dict, source_file: str = "") -> tuple[dict, list[Eviden
             "series_count": study.get("series_count"),
         }
         study_summaries.append(summary)
-        evidences.append(_ev(f"{_BASE}.study_list[{i}].study_datetime", study.get("study_datetime"), source_file))
+        evidences.append(
+            _ev(f"{_BASE}.study_list[{i}].study_datetime", study.get("study_datetime"), source_file)
+        )
 
     result = {
         "study_count": len(study_list),
@@ -220,7 +230,13 @@ def extract_imaging_ai(raw: dict, model_key: str, source_file: str = "") -> tupl
             }
             result["results"].append(entry)
             evidences.append(_ev(f"{_BASE}.sequence[{i}].ai_result", ai, source_file))
-            evidences.append(_ev(f"{_BASE}.sequence[{i}].observation_time", seq.get("observation_time"), source_file))
+            evidences.append(
+                _ev(
+                    f"{_BASE}.sequence[{i}].observation_time",
+                    seq.get("observation_time"),
+                    source_file,
+                )
+            )
 
     if not result["results"]:
         result["missing"] = True
