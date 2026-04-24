@@ -36,35 +36,38 @@ class TestLoadPatient:
         assert entry["patient_id"] == "CN-TEST-001"
         assert "clinical_information" in entry
         assert "study_list" in entry
-        assert "series_list" in entry
-        assert "sequence" in entry
+        # Real schema nests series/sequence inside study_list[].series_list[].sequence[]
+        assert entry["study_list"]
+        assert "series_list" in entry["study_list"][0]
+        assert "sequence" in entry["study_list"][0]["series_list"][0]
 
     def test_record_has_clinical_data_fields(self):
         record = load_patient("CN-TEST-001", pat_json_dir=PAT_JSON_DIR)
         assert record is not None
         clin_data = record.raw["result"]["data_list"][0]["clinical_information"][0]["data"]
+        # Real API field names (see agent_정의서 §6.3 + observed schema)
         assert "ini_nih" in clin_data
         assert "dis_mrs" in clin_data
-        assert "3mo_mrs" in clin_data
-        assert "post_tici" in clin_data
+        assert "mrs3mo" in clin_data
+        assert "post_evt_state" in clin_data
 
     def test_record_has_ai_result(self):
         record = load_patient("CN-TEST-001", pat_json_dir=PAT_JSON_DIR)
         assert record is not None
-        sequences = record.raw["result"]["data_list"][0]["sequence"]
-        assert len(sequences) >= 1
-        assert "ai_result" in sequences[0]
+        study = record.raw["result"]["data_list"][0]["study_list"][0]
+        series = study["series_list"][0]
+        sequence = series["sequence"][0]
+        assert "ai_result" in sequence
+        # ai_result is dict keyed by model name (JLK-DWI, JLK-ICH, etc.)
+        assert isinstance(sequence["ai_result"], dict)
 
-    def test_fixture_flag_present(self):
+    def test_envelope_is_post_response_shape(self):
+        """Fixture mirrors production envelope: status/message/result."""
         record = load_patient("CN-TEST-001", pat_json_dir=PAT_JSON_DIR)
         assert record is not None
-        assert record.raw.get("_is_fixture") is True
-
-    def test_excluded_pii_fields_present_for_filter_testing(self):
-        record = load_patient("CN-TEST-001", pat_json_dir=PAT_JSON_DIR)
-        assert record is not None
-        assert record.raw.get("patient_name") == "EXAMPLE"
-        assert record.raw.get("hospital_name") == "EXAMPLE"
+        assert record.raw.get("status") == "OK"
+        assert "result" in record.raw
+        assert "data_list" in record.raw["result"]
 
     def test_unknown_patient_returns_none(self):
         record = load_patient("CN-DOES-NOT-EXIST", pat_json_dir=PAT_JSON_DIR)

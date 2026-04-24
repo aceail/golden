@@ -1,110 +1,102 @@
 {
-  "_is_fixture": true,
-  "_note": "Synthetic data for testing",
-  "patient_name": "EXAMPLE",
-  "hospital_name": "EXAMPLE",
-  "patient_birth_date": "EXAMPLE",
-  "uploaded_at": "2024-02-10T11:00:00",
-  "created_at": "2024-02-10T11:00:00",
-  "modified_at": "2024-02-10T11:00:00",
+  "status": "OK",
+  "message": "",
   "result": {
+    "search_query_id": 1,
+    "Response": "",
     "data_list": [
       {
+        "patient_key": 1002,
         "patient_id": "CN-TEST-002",
+        "group_key": 2,
+        "group_name": "뇌졸중",
+        "hospital_code": "TEST",
         "clinical_information": [
           {
+            "clinical_key": 10020,
             "data": {
-              "age": 58,
-              "sex": "여성",
-              "height": 155,
-              "weight": 58,
-              "ini_nih": 5,
-              "day1_nih": 3,
+              "age": 65,
+              "male": 0,
+              "ht": 160,
+              "wt": 58,
+              "ini_nih": 3,
+              "nih_1d": 2,
               "dis_nih": 1,
               "pre_mrs": 0,
-              "dis_mrs": 1,
-              "3mo_mrs": 0,
-              "hx_htn": 1,
-              "hx_dm": 1,
-              "hx_af": 0,
-              "hx_hld": 0,
-              "hx_smoking": 0,
-              "tx_throm": "IV",
-              "pre_tici": null,
-              "post_tici": null,
-              "lnt": "2024-02-09T08:00:00",
-              "fat": "2024-02-09T08:00:00",
-              "arrival": "2024-02-09T08:45:00",
+              "dis_mrs": 0,
+              "mrs3mo": 0,
+              "tx_throm": null,
+              "pre_evt_state": null,
+              "post_evt_state": null,
+              "lnt": "2024-02-10 07:00:00",
+              "fat": "2024-02-10 07:10:00",
+              "arrival": "2024-02-10 08:30:00",
               "ia_start": null,
               "ia_end": null,
-              "discharge_date": "2024-02-14",
-              "antiplatelet": 1,
-              "anticoagulant": 0,
-              "statin": 1
+              "dis_d": "2024-02-14",
+              "dis_st": "Discharge",
+              "no_end": 1,
+              "smok": 1,
+              "a_aca": 0,
+              "hx_af": 0,
+              "hx_ca": 0,
+              "hx_dm": 1,
+              "hx_hl": 0,
+              "hx_chd": 0,
+              "hx_htn": 0,
+              "hx_pad": 0,
+              "hx_str": 0,
+              "hx_tia": 0,
+              "atx_plt": 1,
+              "atx_coa": 0,
+              "htx_coa": 0,
+              "htx_plt": 0,
+              "htx_statin": 0,
+              "dtx_plt": 1,
+              "dtx_coa": 0,
+              "arrival_to_puncture_time": null,
+              "lnt_to_puncture_time": null,
+              "lnt_to_first_imaging_time": null
             }
           }
         ],
         "study_list": [
           {
-            "study_id": "STU-002-A",
-            "study_datetime": "2024-02-09T09:00:00",
-            "study_description": "Brain MRI Stroke Protocol",
+            "study_key": 21,
+            "study_date": "2024-02-10",
+            "study_time": "09:00:00",
+            "study_desc": "Brain MRI DWI",
             "modality": "MR",
-            "series_count": 4
-          }
-        ],
-        "series_list": [
-          {
-            "series_id": "SER-002-A1",
-            "study_id": "STU-002-A",
-            "modality": "MR",
-            "series_description": "DWI b1000"
-          },
-          {
-            "series_id": "SER-002-A2",
-            "study_id": "STU-002-A",
-            "modality": "MR",
-            "series_description": "FLAIR"
-          },
-          {
-            "series_id": "SER-002-A3",
-            "study_id": "STU-002-A",
-            "modality": "MR",
-            "series_description": "MRA"
-          },
-          {
-            "series_id": "SER-002-A4",
-            "study_id": "STU-002-A",
-            "modality": "MR",
-            "series_description": "PWI"
-          }
-        ],
-        "sequence": [
-          {
-            "sequence_id": "SEQ-002-1",
-            "series_id": "SER-002-A1",
-            "observation_time": "2024-02-09T09:20:00",
-            "ai_result": {
-              "model": "JLK-DWI",
-              "version": "2.1.0",
-              "dwi_lesion_volume_ml": 1.1,
-              "adc_lesion_volume_ml": 0.9,
-              "lesion_location": "PCA territory right",
-              "confidence": 0.88
-            }
-          },
-          {
-            "sequence_id": "SEQ-002-2",
-            "series_id": "SER-002-A4",
-            "observation_time": "2024-02-09T09:40:00",
-            "ai_result": {
-              "model": "JLK-PWI",
-              "version": "1.2.0",
-              "tmax_volume_ml": 18.5,
-              "cbf_volume_ml": 3.2,
-              "penumbra_volume_ml": 15.3,
-              "confidence": 0.85
-            }
+            "study_datetime": "2024-02-10 09:00:00",
+            "series_list": [
+              {
+                "series_key": 210,
+                "series_desc": "sDWI B-1000",
+                "series_datetime": "2024-02-10 09:00:00",
+                "modality": "MR",
+                "sequence": [
+                  {
+                    "series_sequence_key": 2100,
+                    "sequence_id": "seq-21",
+                    "name": "B1000",
+                    "ai_result": {
+                      "JLK-DWI": [
+                        {
+                          "pk": 21000,
+                          "model_version": "2.2.0.6",
+                          "result_data": {
+                            "IS_NEGATIVE": false,
+                            "lesion": 1.0,
+                            "volume": 2.6
+                          }
+                        }
+                      ]
+                    },
+                    "ai_cache": {}
+                  }
+                ]
+              }
+            ]
           }
         ]
       }

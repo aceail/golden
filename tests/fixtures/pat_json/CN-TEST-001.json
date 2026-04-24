@@ -1,110 +1,153 @@
 {
-  "_is_fixture": true,
-  "_note": "Synthetic data for testing",
-  "patient_name": "EXAMPLE",
-  "hospital_name": "EXAMPLE",
-  "patient_birth_date": "EXAMPLE",
-  "uploaded_at": "2024-01-15T09:00:00",
-  "created_at": "2024-01-15T09:00:00",
-  "modified_at": "2024-01-15T09:00:00",
+  "status": "OK",
+  "message": "",
   "result": {
+    "search_query_id": 1,
+    "Response": "",
     "data_list": [
       {
+        "patient_key": 1001,
         "patient_id": "CN-TEST-001",
+        "group_key": 2,
+        "group_name": "뇌졸중",
+        "hospital_code": "TEST",
         "clinical_information": [
           {
+            "clinical_key": 10010,
             "data": {
               "age": 72,
-              "sex": "남성",
-              "height": 168,
-              "weight": 70,
+              "male": 1,
+              "ht": 168,
+              "wt": 70,
               "ini_nih": 12,
-              "day1_nih": 8,
+              "nih_1d": 8,
               "dis_nih": 5,
               "pre_mrs": 0,
               "dis_mrs": 2,
-              "3mo_mrs": 2,
-              "hx_htn": 1,
-              "hx_dm": 0,
-              "hx_af": 1,
-              "hx_hld": 1,
-              "hx_smoking": 0,
+              "mrs3mo": 2,
               "tx_throm": "IA",
-              "pre_tici": "0",
-              "post_tici": "3",
-              "lnt": "2024-01-14T22:00:00",
-              "fat": "2024-01-14T22:30:00",
-              "arrival": "2024-01-14T23:00:00",
-              "ia_start": "2024-01-15T00:30:00",
-              "ia_end": "2024-01-15T01:45:00",
-              "discharge_date": "2024-01-22",
-              "antiplatelet": 1,
-              "anticoagulant": 1,
-              "statin": 1
+              "pre_evt_state": "TICI 0",
+              "post_evt_state": "TICI 3",
+              "lnt": "2024-01-14 22:00:00",
+              "fat": "2024-01-14 22:30:00",
+              "arrival": "2024-01-14 23:00:00",
+              "ia_start": "2024-01-15 00:30:00",
+              "ia_end": "2024-01-15 01:45:00",
+              "dis_d": "2024-01-22",
+              "dis_st": "Discharge",
+              "no_end": 1,
+              "smok": 0,
+              "a_aca": 0,
+              "hx_af": 1,
+              "hx_ca": 0,
+              "hx_dm": 0,
+              "hx_hl": 1,
+              "hx_chd": 0,
+              "hx_htn": 1,
+              "hx_pad": 0,
+              "hx_str": 0,
+              "hx_tia": 0,
+              "atx_plt": 1,
+              "atx_coa": 0,
+              "htx_coa": 0,
+              "htx_plt": 0,
+              "htx_statin": 0,
+              "dtx_plt": 1,
+              "dtx_coa": 0,
+              "arrival_to_puncture_time": 5400.0,
+              "lnt_to_puncture_time": 9000.0,
+              "lnt_to_first_imaging_time": 4500.0
             }
           }
         ],
         "study_list": [
           {
-            "study_id": "STU-001-A",
-            "study_datetime": "2024-01-14T23:15:00",
-            "study_description": "Brain MRI DWI",
+            "study_key": 11,
+            "study_date": "2024-01-14",
+            "study_time": "23:15:00",
+            "study_desc": "Brain MRI DWI",
             "modality": "MR",
-            "series_count": 3
+            "study_datetime": "2024-01-14 23:15:00",
+            "series_list": [
+              {
+                "series_key": 110,
+                "series_desc": "sDWI B-1000",
+                "series_datetime": "2024-01-14 23:15:00",
+                "modality": "MR",
+                "sequence": [
+                  {
+                    "series_sequence_key": 1100,
+                    "sequence_id": "seq-11",
+                    "name": "B1000",
+                    "ai_result": {
+                      "JLK-DWI": [
+                        {
+                          "pk": 11000,
+                          "model_version": "2.2.0.6",
+                          "result_data": {
+                            "IS_NEGATIVE": false,
+                            "lesion": 1.0,
+                            "volume": 12.5
+                          }
+                        }
+                      ]
+                    },
+                    "ai_cache": {}
+                  }
+                ]
+              }
+            ]
           },
           {
-            "study_id": "STU-001-B",
-            "study_datetime": "2024-01-15T06:00:00",
-            "study_description": "Brain CT Follow-up",
+            "study_key": 12,
+            "study_date": "2024-01-15",
+            "study_time": "06:00:00",
+            "study_desc": "NCCT",
             "modality": "CT",
-            "series_count": 2
-          }
-        ],
-        "series_list": [
-          {
-            "series_id": "SER-001-A1",
-            "study_id": "STU-001-A",
-            "modality": "MR",
-            "series_description": "DWI b1000"
-          },
-          {
-            "series_id": "SER-001-A2",
-            "study_id": "STU-001-A",
-            "modality": "MR",
-            "series_description": "ADC"
-          },
-          {
-            "series_id": "SER-001-B1",
-            "study_id": "STU-001-B",
-            "modality": "CT",
-            "series_description": "NCCT"
-          }
-        ],
-        "sequence": [
-          {
-            "sequence_id": "SEQ-001-1",
-            "series_id": "SER-001-A1",
-            "observation_time": "2024-01-14T23:30:00",
-            "ai_result": {
-              "model": "JLK-DWI",
-              "version": "2.1.0",
-              "dwi_lesion_volume_ml": 4.2,
-              "adc_lesion_volume_ml": 3.8,
-              "lesion_location": "MCA territory left",
-              "confidence": 0.92
-            }
-          },
-          {
-            "sequence_id": "SEQ-001-2",
-            "series_id": "SER-001-B1",
-            "observation_time": "2024-01-15T06:15:00",
-            "ai_result": {
-              "model": "JLK-ICH",
-              "version": "1.5.0",
-              "ich_volume_ml": 0.0,
-              "ivh_volume_ml": 0.0,
-              "confidence": 0.97
-            }
+            "study_datetime": "2024-01-15 06:00:00",
+            "series_list": [
+              {
+                "series_key": 120,
+                "series_desc": "AXIAL",
+                "series_datetime": "2024-01-15 06:00:00",
+                "modality": "CT",
+                "sequence": [
+                  {
+                    "series_sequence_key": 1200,
+                    "sequence_id": "seq-12",
+                    "name": "NCCT",
+                    "ai_result": {
+                      "JLK-ICH": [
+                        {
+                          "pk": 12000,
+                          "model_version": "5.0.1.3",
+                          "result_data": {
+                            "lesion": 0.05,
+                            "volume": 0.0,
+                            "EDH": 0.0,
+                            "ICH": 0.0
+                          }
+                        }
+                      ],
+                      "JLK-CTI": [
+                        {
+                          "pk": 12001,
+                          "model_version": "3.0.2.1",
+                          "result_data": {
+                            "volume_data": {
+                              "74%": 0.0,
+                              "82%": 0.0,
+                              "90%": 0.0
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "ai_cache": {}
+                  }
+                ]
+              }
+            ]
           }
         ]
       }
