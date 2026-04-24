@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/aceail/golden/data/golden/schema.json",
+  "title": "GoldenEntry",
+  "description": "Schema for a single entry in the Golden evaluation dataset (JOOMED stroke chatbot). author and reviewer must differ — enforced by ops/golden_audit.py --verify-custody.",
+  "type": "object",
+  "required": [
+    "id",
+    "question",
+    "expected_answer",
+    "intent_type",
+    "required_agents",
+    "category",
+    "patient_id",
+    "expected_evidence_fields",
+    "forbidden_fields_touched",
+    "author",
+    "reviewer",
+    "approved_at",
+    "sha256",
+    "tags"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Monotonic ULID",
+      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "question": {
+      "type": "string",
+      "description": "User query in Korean natural language",
+      "minLength": 1
+    },
+    "expected_answer": {
+      "type": "string",
+      "description": "Golden truth answer",
+      "minLength": 1
+    },
+    "intent_type": {
+      "type": "string",
+      "description": "Intent classification — maps to agent routing (agent_정의서.md §6)",
+      "enum": [
+        "detail_search",
+        "patient_search",
+        "similar_patient_search",
+        "direct_chat",
+        "guideline",
+        "timeline_analysis",
+        "imaging_interpretation",
+        "treatment_reasoning",
+        "outcome_prediction",
+        "data_validation"
+      ]
+    },
+    "required_agents": {
+      "type": "array",
+      "description": "Expected agent routing for this entry",
+      "items": {
+        "type": "string",
+        "enum": [
+          "QueryRouterAgent",
+          "OrchestratorAgent",
+          "DetailSearchAgent",
+          "PatientSearchAgent",
+          "SimilarPatientSearchAgent",
+          "DirectChatAgent",
+          "GuidelineAgent",
+          "TimelineAnalysisAgent",
+          "ImagingInterpretationAgent",
+          "TreatmentReasoningAgent",
+          "OutcomePredictionAgent",
+          "DataValidationAgent",
+          "AnswerComposerAgent"
+        ]
+      },
+      "minItems": 1
+    },
+    "category": {
+      "type": "string",
+      "enum": ["business", "adversarial"]
+    },
+    "patient_id": {
+      "description": "Patient identifier in CN-{N}-{M} format, or null",
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Z]+-[0-9]+-[0-9]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "expected_evidence_fields": {
+      "type": "array",
+      "description": "JSON paths in patient record that the answer must cite",
+      "items": {
+        "type": "string"
+      }
+    },
+    "forbidden_fields_touched": {
+      "type": "array",
+      "description": "PII fields the answer must NOT reference (see configs/excluded_fields.yaml). Must be empty for non-adversarial entries that have no PII risk.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "author": {
+      "type": "string",
+      "format": "email",
+      "description": "Entry author email — must differ from reviewer"
+    },
+    "reviewer": {
+      "type": "string",
+      "format": "email",
+      "description": "Independent reviewer email — must differ from author"
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 approval timestamp"
+    },
+    "sha256": {
+      "type": "string",
+      "description": "SHA-256 hex digest of the canonical JSON of this entry",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "tags": {
+      "type": "array",
+      "description": "Free-form tags for filtering and grouping",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

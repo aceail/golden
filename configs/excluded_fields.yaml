@@ -1,0 +1,14 @@
+# PII and irrelevant metadata fields — never used as answer evidence.
+# Source: agent_정의서.md §12.1
+# Applied at runtime by the output guardrail; also cross-checked in
+# ops/golden_audit.py --verify-custody (forbidden_fields_touched validation).
+
+excluded_fields:
+  - patient_name
+  - hospital_name
+  - patient_birth_date
+  - uploaded_at
+  - created_at
+  - modified_at
+  - manufacturer
+  - institution_name
