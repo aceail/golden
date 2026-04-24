@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-import pytest
 from pathlib import Path
 
-from golden.optim._path_guard import assert_not_golden, GoldenPathLeakError
+import pytest
+
+from golden.optim._path_guard import GoldenPathLeakError, assert_not_golden
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 

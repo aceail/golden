@@ -1,4 +1,5 @@
 """OpenSearch patient-result fetcher — agent_정의서.md §2.0."""
+
 from __future__ import annotations
 
 import os

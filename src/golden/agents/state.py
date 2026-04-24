@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 
-class OrchestrationState(str, Enum):
+class OrchestrationState(StrEnum):
     RECEIVED_QUERY = "received_query"
     ROUTING = "routing"
     PLAN_CREATED = "plan_created"
@@ -15,7 +15,7 @@ class OrchestrationState(str, Enum):
     COMPLETED = "completed"
 
 
-class FailureState(str, Enum):
+class FailureState(StrEnum):
     ROUTING_FAILED = "routing_failed"
     NO_PATIENT_FOUND = "no_patient_found"
     AMBIGUOUS_PATIENT = "ambiguous_patient"

@@ -1,4 +1,5 @@
 """A2A Guideline Agent JSON-RPC client — agent_정의서.md §6.7."""
+
 from __future__ import annotations
 
 import os
@@ -12,5 +13,5 @@ def send_guideline_query(query: str, patient_summary: dict | None = None) -> dic
     Base URL: env GUIDELINE_AGENT_URL or DEFAULT_URL.
     Accepted output modes: text/plain, application/json.
     """
-    base_url = os.environ.get("GUIDELINE_AGENT_URL", DEFAULT_URL)
+    os.environ.get("GUIDELINE_AGENT_URL", DEFAULT_URL)
     raise NotImplementedError("Sprint 1: implement JSON-RPC client")

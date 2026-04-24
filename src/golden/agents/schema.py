@@ -1,12 +1,12 @@
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
 
-class IntentType(str, Enum):
+class IntentType(StrEnum):
     DETAIL_SEARCH = "detail_search"
     PATIENT_SEARCH = "patient_search"
     SIMILAR_PATIENT_SEARCH = "similar_patient_search"
