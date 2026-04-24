@@ -1,0 +1,31 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install ruff
+      - run: ruff check .
+      - run: ruff format --check .
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -e ".[dev]"
+      - run: pytest tests/unit/ -v
+  golden-path-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure optimizer source never references 'data/golden' literal
+        run: |
+          if grep -rE 'data/golden' src/golden/optim/; then
+            echo "::error::Golden path literal leaked into optimizer source"
+            exit 1
+          fi
+          echo "Golden path guard: clean"
